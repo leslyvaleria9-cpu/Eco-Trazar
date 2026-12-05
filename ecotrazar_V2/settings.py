@@ -77,7 +77,25 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'ecotrazar_V2.wsgi.application'
 
+import os
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+env_path = BASE_DIR / '.env'
+if env_path.exists():
+  for line in env_path.read_text(encoding='utf-8').splitlines():
+    line = line.strip()
+    if line and not line.startswith('#') and '=' in line:
+      key, value = line.split('=', 1)
+      os.environ.setdefault(key.strip(), value.strip())
+
+
+import os
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-clave-solo-para-desarrollo-local',
+)
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 import pymysql
@@ -85,9 +103,9 @@ pymysql.install_as_MySQLdb()
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'ecotrazarsystem_v2',
-        'USER': 'root',
-        'PASSWORD': 'lesly'
+        'NAME': os.environ.get('DB_NAME','ecotrazarsystem_v2'),
+        'USER': os.environ.get('DB_USER', 'root'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
     }
 }
 
