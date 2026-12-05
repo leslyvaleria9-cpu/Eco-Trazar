@@ -1,0 +1,92 @@
+{% extends 'sistema_residuos/base.html' %}
+
+{% block title %}Registrar Pesaje - Retiro #{{ retiro.id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white py-3">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-scale"></i> Registrar Pesaje Certificado — Retiro #{{ retiro.id }}
+                </h5>
+            </div>
+            <div class="card-body p-4">
+
+                <!-- Resumen de la Orden -->
+                <div class="alert alert-light border mb-4">
+                    <div class="row g-2">
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block">Empresa Generadora:</small>
+                            <strong>{{ retiro.empresa.razon_social }}</strong>
+                        </div>
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block">Tipo de Residuo:</small>
+                            <span class="badge bg-info text-dark">{{ retiro.tipo_residuo.nombre }}</span>
+                        </div>
+                        <div class="col-sm-6 mt-2">
+                            <small class="text-muted d-block">Dirección de Retiro:</small>
+                            <span>{{ retiro.empresa.direccion }}</span>
+                        </div>
+                        <div class="col-sm-6 mt-2">
+                            <small class="text-muted d-block">Tarifa Oficial Ley REP:</small>
+                            <strong class="text-success">${{ retiro.tipo_residuo.tarifa_kg }} / Kg</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Pesaje con enctype para imágenes -->
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle"></i> Por favor corrige los errores indicados abajo.
+                        </div>
+                    {% endif %}
+
+                    <!-- Campo Peso Certificado -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{{ form.peso_kg.label }}</label>
+                        {{ form.peso_kg }}
+                        {% if form.peso_kg.errors %}
+                            <div class="text-danger small mt-1">{{ form.peso_kg.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">Ingresa el peso exacto en kilos registrado en la romana.</small>
+                    </div>
+
+                    <!-- Campo Destino Final -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{{ form.destino.label }}</label>
+                        {{ form.destino }}
+                        {% if form.destino.errors %}
+                            <div class="text-danger small mt-1">{{ form.destino.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Campo Fotografía del Comprobante -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">{{ form.foto_comprobante_pesaje.label }}</label>
+                        {{ form.foto_comprobante_pesaje }}
+                        {% if form.foto_comprobante_pesaje.errors %}
+                            <div class="text-danger small mt-1">{{ form.foto_comprobante_pesaje.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">Adjunta la fotografía nítida del ticket de pesaje.</small>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'mis_rutas' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Volver a mis rutas
+                        </a>
+                        <button type="submit" class="btn btn-success fw-semibold px-4">
+                            <i class="bi bi-check-circle"></i> Confirmar y Generar Cobro
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

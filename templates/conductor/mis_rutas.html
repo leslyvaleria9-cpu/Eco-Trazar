@@ -1,0 +1,155 @@
+{% extends 'sistema_residuos/base.html' %}
+{% load humanize %}
+{% block title %}Mis Rutas de Retiro - EcoTrazar SpA{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-3">
+    <div class="col-12">
+        <h3 class="fw-bold text-dark mb-1 fs-4">
+            <i class="bi bi-geo-alt-fill text-danger"></i> Rutas y Retiros Asignados
+        </h3>
+        <p class="text-muted small mb-0">
+            Conductor activo: 
+            <strong class="text-dark">
+                {% if conductor %}
+                    {{ conductor.nombre_completo }}
+                {% else %}
+                    Administrador General
+                {% endif %}
+            </strong>
+        </p>
+    </div>
+</div>
+
+<!-- 1. Retiros Pendientes -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-warning bg-opacity-25 py-2 border-0">
+        <h6 class="card-title fw-bold text-dark mb-0">
+            <i class="bi bi-clock-history me-1"></i> Retiros Pendientes
+        </h6>
+    </div>
+    <div class="card-body p-0">
+        <!-- Sin table-responsive para evitar el scroll lateral -->
+        <table class="table table-sm table-hover align-middle mb-0 w-100" style="table-layout: auto;">
+            <thead class="table-light small">
+                <tr>
+                    <th class="ps-2">N°</th>
+                    <th class="d-none d-sm-table-cell">Fecha</th>
+                    <th>Empresa Generadora</th>
+                    <th>Residuo</th>
+                    <th class="d-none d-md-table-cell">Vehículo</th>
+                    <th class="text-center pe-2">Acción</th>
+                </tr>
+            </thead>
+            <tbody class="small">
+                {% for r in rutas_pendientes %}
+                    <tr>
+                        <td class="ps-2 fw-bold text-secondary">#{{ r.id }}</td>
+                        <td class="d-none d-sm-table-cell">{{ r.fecha_retiro|date:"d/m" }}</td>
+                        <td>
+                            <strong class="text-dark text-break">{{ r.empresa.razon_social }}</strong>
+                            <small class="text-muted d-block text-truncate" style="max-width: 150px;">
+                                {{ r.empresa.direccion }}
+                            </small>
+                        </td>
+                        <td>
+                            <span class="badge bg-info text-dark" style="font-size: 0.75rem;">
+                                {{ r.tipo_residuo.nombre }}
+                            </span>
+                        </td>
+                        <td class="d-none d-md-table-cell">
+                            {% if r.vehiculo %}
+                                <span>{{ r.vehiculo.patente }}</span>
+                            {% else %}
+                                <span class="text-muted">S/A</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center pe-2">
+                            <a href="{% url 'completar_retiro' r.id %}" class="btn btn-sm btn-success py-1 px-2 fw-semibold" style="font-size: 0.8rem; white-space: nowrap;">
+                                <i class="bi bi-pencil-square"></i> Pesar
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-3 text-muted">
+                            <i class="bi bi-check-circle text-success me-1"></i>
+                            No tienes retiros pendientes.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 2. Retiros Completados -->
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-success text-white py-2 border-0">
+        <h6 class="card-title fw-bold mb-0">
+            <i class="bi bi-check2-circle me-1"></i> Retiros Completados
+        </h6>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-sm table-hover align-middle mb-0 w-100">
+            <thead class="table-light small">
+                <tr>
+                    <th class="ps-2">N°</th>
+                    <th>Empresa</th>
+                    <th>Peso</th>
+                    <th class="d-none d-md-table-cell">Destino</th>
+                    <th class="text-center">Ticket</th>
+                    <th class="text-end pe-2">Cobro</th>
+                </tr>
+            </thead>
+            <tbody class="small">
+                {% for r in rutas_completadas %}
+                    <tr>
+                        <td class="ps-2 fw-bold text-secondary">#{{ r.id }}</td>
+                        <td>
+                            <strong class="text-dark">{{ r.empresa.razon_social }}</strong>
+                        </td>
+                        <td>
+                            <span class="fw-bold text-primary">{{ r.peso_kg }} Kg</span>
+                        </td>
+                        <td class="d-none d-md-table-cell">
+                            {% if r.destino %}
+                                <span>{{ r.destino.nombre }}</span>
+                            {% else %}
+                                <span class="text-muted">N/A</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            {% if r.foto_comprobante_pesaje %}
+                                <a href="{{ r.foto_comprobante_pesaje.url }}" target="_blank" class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size: 0.75rem;">
+                                    <i class="bi bi-image"></i> Ver
+                                </a>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                            <a href="{% url 'editar_retiro' r.id %}" class="btn btn-sm btn-outline-warning py-0 px-2 ms-1" style="font-size: 0.75rem;" title="Corregir datos de pesaje">
+                                <i class="bi bi-pencil"></i> Modificar
+                            </a>
+                        </td>
+                        <td class="text-end pe-2">
+                            {% if r.cobro %}
+                                <span class="badge bg-success" style="font-size: 0.75rem;">
+                                    ${{ r.cobro.total|floatformat:0|intcomma }}CLP
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-3 text-muted">
+                            Aún no hay retiros completados.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

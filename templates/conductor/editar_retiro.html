@@ -1,0 +1,73 @@
+{% extends 'sistema_residuos/base.html' %}
+
+{% block title %}Modificar Retiro #{{ retiro.id }} - EcoTrazar SpA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-warning bg-opacity-25 py-3">
+                <h5 class="card-title fw-bold text-dark mb-0">
+                    <i class="bi bi-pencil-square text-warning"></i> Modificar Retiro #{{ retiro.id }}
+                </h5>
+                <small class="text-muted">
+                    Empresa: <strong>{{ retiro.empresa.razon_social }}</strong> | Residuo: <strong>{{ retiro.tipo_residuo.nombre }}</strong>
+                </small>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                        <div class="alert alert-danger py-2 small">
+                            <i class="bi bi-exclamation-triangle-fill"></i> Por favor revisa los errores señalados abajo.
+                        </div>
+                    {% endif %}
+
+                    <!-- Campo Peso -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">{{ form.peso_kg.label }}</label>
+                        {{ form.peso_kg }}
+                        {% if form.peso_kg.errors %}
+                            <div class="text-danger small mt-1">{{ form.peso_kg.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Campo Destino -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">{{ form.destino.label }}</label>
+                        {{ form.destino }}
+                        {% if form.destino.errors %}
+                            <div class="text-danger small mt-1">{{ form.destino.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Campo Foto Comprobante -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">{{ form.foto_comprobante_pesaje.label }}</label>
+                        {% if retiro.foto_comprobante_pesaje %}
+                            <div class="mb-2 small">
+                                Ticket actual: <a href="{{ retiro.foto_comprobante_pesaje.url }}" target="_blank" class="fw-semibold">Ver imagen cargada</a>
+                            </div>
+                        {% endif %}
+                        {{ form.foto_comprobante_pesaje }}
+                        <small class="text-muted d-block mt-1">Si no seleccionas un archivo nuevo, se mantendrá la foto actual.</small>
+                        {% if form.foto_comprobante_pesaje.errors %}
+                            <div class="text-danger small mt-1">{{ form.foto_comprobante_pesaje.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'mis_rutas' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-warning fw-bold px-4">
+                            <i class="bi bi-check-circle"></i> Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
