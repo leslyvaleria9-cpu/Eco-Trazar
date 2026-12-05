@@ -1,3 +1,7 @@
+from rest_framework import status
+from rest_framework.parsers import FormParser, MultiPartParser
+from rest_framework.response import Response
+from rest_framework.views import APIView
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -6,7 +10,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .forms import CompletarRetiroForm
 from .models import Cobro, Conductor, Retiro
 from decimal import Decimal
-
+from .serializers import RetiroSerializer
 
 #vista de inicio
 def login_view(request):
@@ -140,3 +144,40 @@ def completar_retiro_view(request, retiro_id):
 
 def portal_inicio(request):
    return render(request, 'sistema_residuos/portal_inicio.html')
+
+
+class RetiroDetailAPIView(APIView):
+   parser_classes = (MultiPartParser, FormParser)
+
+   def get_object(self,pk):
+      return get_object_or_404(Retiro, pk=pk)
+
+   def get(self, request, pk):
+      retiro = self.get_object(pk)
+      serializer = RetiroSerializer(retiro, context={'request': request})
+      return Response(serializer.data, status=status.HTTP_200_OK)
+
+   def put(self, request, pk):
+      retiro = self.get_object(pk)
+      serializer = RetiroSerializer(retiro, data=request.data, partial= True, context= {'request':request})
+
+      if serializer.is_valid():
+         serializer.save()
+         return Response(serializer.data, status=status.HTTP_200_OK)
+      return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+   
+
+   def delete(self, request, pk):
+      retiro = self.get_object(pk)
+      retiro.delete()
+      return Response({'mensaje': f'El retiro con ID {pk} ha sido eliminado correctamete.'}, status=status.HTTP_204_NO_CONTENT,)
+      
+
+
+
+
+
+
+
+
+
