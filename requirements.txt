@@ -1,0 +1,15 @@
+# ==========================================================
+# DEPENDENCIAS DEL PROYECTO: ECOTRAZAR SPA (LEY REP)
+# ==========================================================
+
+# Framework principal web
+Django>=5.0,<6.0
+
+# Framework para la construcción de API RESTful
+djangorestframework>=3.14.0
+
+# Conector de base de datos MySQL / MariaDB para Python
+PyMySQL>=1.1.0
+
+# Librería para el procesamiento y validación de imágenes (ImageField)
+Pillow>=10.0.0
