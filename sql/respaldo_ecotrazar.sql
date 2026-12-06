@@ -128,9 +128,9 @@ CREATE TABLE IF NOT EXISTS `auth_user` (
 
 -- Volcando datos para la tabla ecotrazarsystem_v2.auth_user: ~5 rows (aproximadamente)
 INSERT INTO `auth_user` (`id`, `password`, `last_login`, `is_superuser`, `username`, `first_name`, `last_name`, `email`, `is_staff`, `is_active`, `date_joined`) VALUES
-	(1, 'pbkdf2_sha256$1000000$eCFSpohtcSrNCAfCftmfUq$u7iolO0xXM6jaqt9WDJ7Br46YqyWJfQkGi48T4lPvSo=', '2026-11-15 23:13:14.745964', 1, 'lesly', '', '', 'lesly@gmail.com', 1, 1, '2026-11-11 01:47:24.317988'),
-	(2, 'pbkdf2_sha256$1000000$XcxH6WVuwdqdq021k6VVEB$DA+nK7U2bA9R6hTUYagpdLk9b4/W9ZeTMSVuwTQehaM=', '2026-11-15 22:35:43.048113', 0, 'chofer1', 'Juan', 'Pérez González', 'juan.perez@ecotrazar.cl', 0, 1, '2026-11-13 21:13:15.000000'),
-	(3, 'pbkdf2_sha256$1000000$lwwhWqEbcRNO3GBKsqoSvn$fJF87Us3RSYOr3xyop8gYdL7MtL8NG+Q4umAQCI1GtY=', '2026-11-15 23:31:33.672264', 0, 'chofer_carlos', 'Carlos', 'Soto Valenzuela', 'carlos@ecotrazar.cl', 0, 1, '2026-11-15 22:45:38.000000'),
+	(1, 'pbkdf2_sha256$1000000$eCFSpohtcSrNCAfCftmfUq$u7iolO0xXM6jaqt9WDJ7Br46YqyWJfQkGi48T4lPvSo=', '2026-12-05 02:21:49.155913', 1, 'lesly', '', '', 'lesly@gmail.com', 1, 1, '2026-11-11 01:47:24.317988'),
+	(2, 'pbkdf2_sha256$1000000$XcxH6WVuwdqdq021k6VVEB$DA+nK7U2bA9R6hTUYagpdLk9b4/W9ZeTMSVuwTQehaM=', '2026-12-05 02:22:15.885555', 0, 'chofer1', 'Juan', 'Pérez González', 'juan.perez@ecotrazar.cl', 0, 1, '2026-11-13 21:13:15.000000'),
+	(3, 'pbkdf2_sha256$1000000$lwwhWqEbcRNO3GBKsqoSvn$fJF87Us3RSYOr3xyop8gYdL7MtL8NG+Q4umAQCI1GtY=', '2026-11-16 00:18:16.940008', 0, 'chofer_carlos', 'Carlos', 'Soto Valenzuela', 'carlos@ecotrazar.cl', 0, 1, '2026-11-15 22:45:38.000000'),
 	(4, 'pbkdf2_sha256$1000000$fZsMEDX08BnKNUb1Mk388k$bfoXZUM7KNcKVCM3qULixgBgXHdsNcDmk+ZumRi1oCM=', NULL, 0, 'chofer_rodrigo', 'Rodrigo', 'Morales Pino', 'rodrigo@ecotrazar.cl', 0, 1, '2026-11-15 22:47:33.000000'),
 	(5, 'pbkdf2_sha256$1000000$AXgydhKGoPZD4d3hoKVYc1$iAWiRu5qUa+2fDlYiRMMxXEQXzIhxGO9qI61qVGq254=', NULL, 0, 'chofer_manuel', 'Manuel', 'Araya Gutierrez', 'manuel@ecotrazar.cl', 0, 1, '2026-11-15 22:48:44.000000');
 
@@ -179,7 +179,7 @@ CREATE TABLE IF NOT EXISTS `django_admin_log` (
   CONSTRAINT `django_admin_log_user_id_c564eba6_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
--- Volcando datos para la tabla ecotrazarsystem_v2.django_admin_log: ~44 rows (aproximadamente)
+-- Volcando datos para la tabla ecotrazarsystem_v2.django_admin_log: ~39 rows (aproximadamente)
 INSERT INTO `django_admin_log` (`id`, `action_time`, `object_id`, `object_repr`, `action_flag`, `change_message`, `content_type_id`, `user_id`) VALUES
 	(1, '2026-11-13 21:07:11.091579', '1', 'Envases y embalajes plásticos (PET)', 1, '[{"added": {}}]', 8, 1),
 	(2, '2026-11-13 21:07:50.143210', '1', 'Planta reciclados SOREPA (Valorización y reciclaje)', 1, '[{"added": {}}]', 7, 1),
@@ -260,7 +260,7 @@ CREATE TABLE IF NOT EXISTS `django_migrations` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
--- Volcando datos para la tabla ecotrazarsystem_v2.django_migrations: ~23 rows (aproximadamente)
+-- Volcando datos para la tabla ecotrazarsystem_v2.django_migrations: ~19 rows (aproximadamente)
 INSERT INTO `django_migrations` (`id`, `app`, `name`, `applied`) VALUES
 	(1, 'contenttypes', '0001_initial', '2026-11-11 01:43:32.616398'),
 	(2, 'auth', '0001_initial', '2026-11-11 01:43:33.279149'),
@@ -295,9 +295,10 @@ CREATE TABLE IF NOT EXISTS `django_session` (
   KEY `django_session_expire_date_a5c62663` (`expire_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
--- Volcando datos para la tabla ecotrazarsystem_v2.django_session: ~1 rows (aproximadamente)
+-- Volcando datos para la tabla ecotrazarsystem_v2.django_session: ~2 rows (aproximadamente)
 INSERT INTO `django_session` (`session_key`, `session_data`, `expire_date`) VALUES
-	('gyhn1xza7fzwap5luld8u96a3y8z8q6l', '.eJxVjDsOwjAQRO_iGlm7WbAxJT1nsNafxQFkS3FSIe5OIqWAbjTvzbyV52Uuful58mNSF4Xq8NsFjs9cN5AeXO9Nx1bnaQx6U_ROu761lF_X3f07KNzLumYOYF0MDgd2A0k0CIhrtDa4YCATndgcc5To8AxkhBKIZEzAAkjq8wXhFzfl:1xQxU7:4dkPnqRR1rXN8I6jQueY_QMig1Emhy-CEKNWKRHVz7k', '2026-11-25 01:50:47.112689');
+	('gyhn1xza7fzwap5luld8u96a3y8z8q6l', '.eJxVjDsOwjAQRO_iGlm7WbAxJT1nsNafxQFkS3FSIe5OIqWAbjTvzbyV52Uuful58mNSF4Xq8NsFjs9cN5AeXO9Nx1bnaQx6U_ROu761lF_X3f07KNzLumYOYF0MDgd2A0k0CIhrtDa4YCATndgcc5To8AxkhBKIZEzAAkjq8wXhFzfl:1xQxU7:4dkPnqRR1rXN8I6jQueY_QMig1Emhy-CEKNWKRHVz7k', '2026-11-25 01:50:47.112689'),
+	('t9omwuvt3tl7y9wlxfhfnq0rev2z5vof', '.eJxVjDsOwjAQBe_iGln-fyjpOYO1a29wANlSnFSIu0OkFNC-mXkvlmBba9oGLWku7MwUO_1uCPlBbQflDu3Wee5tXWbku8IPOvi1F3peDvfvoMKo3zpnC2CRghVGCyG8F1qjAymcQ0LSqhSctDNRBYsaorQSJqIgTfQRA3t_ANvFN5Q:1xZfPj:5geX14cHUr9rePEMyk-52dAshvLfuf-aXLiliG9PWKw', '2026-12-19 02:22:15.887639');
 
 -- Volcando estructura para tabla ecotrazarsystem_v2.sistema_residuos_cobro
 CREATE TABLE IF NOT EXISTS `sistema_residuos_cobro` (
@@ -350,7 +351,7 @@ CREATE TABLE IF NOT EXISTS `sistema_residuos_destinofinal` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
--- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_destinofinal: ~4 rows (aproximadamente)
+-- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_destinofinal: ~3 rows (aproximadamente)
 INSERT INTO `sistema_residuos_destinofinal` (`id`, `nombre`, `tipo_destino`, `direccion`) VALUES
 	(1, 'Planta reciclados SOREPA', 'Valorización y reciclaje', 'Av. Santa Rosa 1234, San Joaquín'),
 	(2, 'Planta Recicladora Greenplast S.A.', 'Reciclaje mecánico, molienda y peletizado de plásticos (PET y PEAD)', 'Camino La Vara 0420 San Bernardo'),
@@ -371,7 +372,7 @@ CREATE TABLE IF NOT EXISTS `sistema_residuos_empresacliente` (
   CONSTRAINT `sistema_residuos_empresacliente_user_id_d9873aa8_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
--- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_empresacliente: ~4 rows (aproximadamente)
+-- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_empresacliente: ~3 rows (aproximadamente)
 INSERT INTO `sistema_residuos_empresacliente` (`id`, `rut_empresa`, `razon_social`, `correo`, `direccion`, `telefono`, `user_id`) VALUES
 	(1, '76.456.789-0', 'Embotelladora Andina S.A.', 'contacto@andina.cl', 'Av. El Bosque 500, Maipú', '+56 9 1234 5678', 1),
 	(3, '96.512.980-3', 'Metalúrgica Industrial Maipú S.A.', 'logistica@metalurgicamaipu.cl', 'Av. Los Pajaritos 4120', '+56 2 2710 3340', NULL),
@@ -401,14 +402,17 @@ CREATE TABLE IF NOT EXISTS `sistema_residuos_retiro` (
   CONSTRAINT `sistema_residuos_ret_empresa_id_d3ee8bf4_fk_sistema_r` FOREIGN KEY (`empresa_id`) REFERENCES `sistema_residuos_empresacliente` (`id`),
   CONSTRAINT `sistema_residuos_ret_tipo_residuo_id_04658b74_fk_sistema_r` FOREIGN KEY (`tipo_residuo_id`) REFERENCES `sistema_residuos_tiporesiduo` (`id`),
   CONSTRAINT `sistema_residuos_ret_vehiculo_id_2a95141f_fk_sistema_r` FOREIGN KEY (`vehiculo_id`) REFERENCES `sistema_residuos_vehiculo` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
--- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_retiro: ~4 rows (aproximadamente)
+-- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_retiro: ~7 rows (aproximadamente)
 INSERT INTO `sistema_residuos_retiro` (`id`, `peso_kg`, `fecha_retiro`, `foto_comprobante_pesaje`, `estado`, `conductor_id`, `destino_id`, `empresa_id`, `tipo_residuo_id`, `vehiculo_id`) VALUES
 	(1, 4250.00, '2026-11-13', 'comprobantes/ticket_romana_cliente.png', 'Completado', 1, 1, 1, 1, 1),
 	(3, 2880.00, '2026-11-15', 'comprobantes/ticket_romana_graficos.png', 'Completado', 3, 1, 5, 2, 2),
 	(4, 0.00, '2026-11-16', '', 'Pendiente', 2, NULL, 3, 3, 4),
-	(5, 0.00, '2026-11-16', '', 'Pendiente', 4, NULL, 4, 4, 3);
+	(5, 0.00, '2026-11-16', '', 'Pendiente', 4, NULL, 4, 4, 3),
+	(7, 4250.00, '2026-11-13', 'comprobantes/ticket_romana_cliente_kTXLH5e.png', 'Completado', 1, 1, 1, 1, 1),
+	(8, -50.00, '2026-12-10', 'comprobantes/ticket_romana_metalurgica.png', 'Completado', 3, 2, 3, 3, 2),
+	(9, 6150.00, '2026-12-10', 'comprobantes/ticket_romana_metalurgica_5ewn4aP.png', 'Completado', 3, 2, 3, 3, 2);
 
 -- Volcando estructura para tabla ecotrazarsystem_v2.sistema_residuos_tiporesiduo
 CREATE TABLE IF NOT EXISTS `sistema_residuos_tiporesiduo` (
@@ -419,7 +423,7 @@ CREATE TABLE IF NOT EXISTS `sistema_residuos_tiporesiduo` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
--- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_tiporesiduo: ~4 rows (aproximadamente)
+-- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_tiporesiduo: ~3 rows (aproximadamente)
 INSERT INTO `sistema_residuos_tiporesiduo` (`id`, `nombre`, `codigo_rep`, `tarifa_kg`) VALUES
 	(1, 'Envases y embalajes plásticos (PET)', 'REP-PLA-01', 180.00),
 	(2, 'Papel y Cartón Corrugado', 'REP-CART-02', 95.00),
@@ -437,7 +441,7 @@ CREATE TABLE IF NOT EXISTS `sistema_residuos_vehiculo` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
--- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_vehiculo: ~4 rows (aproximadamente)
+-- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_vehiculo: ~3 rows (aproximadamente)
 INSERT INTO `sistema_residuos_vehiculo` (`id`, `patente`, `modelo`, `capacidad_max_kg`, `anio_fabricacion`, `revision_tecnica_vencimiento`) VALUES
 	(1, 'GH-JK-12', 'Mercedes-Benz Actros', 15000.00, 2022, '2027-05-15'),
 	(2, 'LJ-RS-45', 'Volvo FL 250', 15000.00, 2022, '2029-12-16'),
