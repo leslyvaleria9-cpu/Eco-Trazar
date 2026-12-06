@@ -146,6 +146,27 @@ def portal_inicio(request):
    return render(request, 'sistema_residuos/portal_inicio.html')
 
 
+class RetiroListCreateAPIView(APIView):
+  parser_classes = (MultiPartParser, FormParser)
+
+  def get(self, request):
+    retiros = Retiro.objects.all()
+    serializer = RetiroSerializer(
+        retiros, many=True, context={'request': request}
+    )
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
+  def post(self, request):
+    serializer = RetiroSerializer(
+        data=request.data, context={'request': request}
+    )
+    if serializer.is_valid():
+      serializer.save()
+      return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+
 class RetiroDetailAPIView(APIView):
    parser_classes = (MultiPartParser, FormParser)
 
