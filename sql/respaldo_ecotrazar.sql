@@ -402,17 +402,17 @@ CREATE TABLE IF NOT EXISTS `sistema_residuos_retiro` (
   CONSTRAINT `sistema_residuos_ret_empresa_id_d3ee8bf4_fk_sistema_r` FOREIGN KEY (`empresa_id`) REFERENCES `sistema_residuos_empresacliente` (`id`),
   CONSTRAINT `sistema_residuos_ret_tipo_residuo_id_04658b74_fk_sistema_r` FOREIGN KEY (`tipo_residuo_id`) REFERENCES `sistema_residuos_tiporesiduo` (`id`),
   CONSTRAINT `sistema_residuos_ret_vehiculo_id_2a95141f_fk_sistema_r` FOREIGN KEY (`vehiculo_id`) REFERENCES `sistema_residuos_vehiculo` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 -- Volcando datos para la tabla ecotrazarsystem_v2.sistema_residuos_retiro: ~7 rows (aproximadamente)
 INSERT INTO `sistema_residuos_retiro` (`id`, `peso_kg`, `fecha_retiro`, `foto_comprobante_pesaje`, `estado`, `conductor_id`, `destino_id`, `empresa_id`, `tipo_residuo_id`, `vehiculo_id`) VALUES
-	(1, 4250.00, '2026-11-13', 'comprobantes/ticket_romana_cliente.png', 'Completado', 1, 1, 1, 1, 1),
+	(1, 6150.00, '2026-11-13', 'comprobantes/ticket_romana_graficos_TNg344v.png', 'Completado', 1, 1, 1, 1, 1),
 	(3, 2880.00, '2026-11-15', 'comprobantes/ticket_romana_graficos.png', 'Completado', 3, 1, 5, 2, 2),
 	(4, 0.00, '2026-11-16', '', 'Pendiente', 2, NULL, 3, 3, 4),
 	(5, 0.00, '2026-11-16', '', 'Pendiente', 4, NULL, 4, 4, 3),
 	(7, 4250.00, '2026-11-13', 'comprobantes/ticket_romana_cliente_kTXLH5e.png', 'Completado', 1, 1, 1, 1, 1),
-	(8, -50.00, '2026-12-10', 'comprobantes/ticket_romana_metalurgica.png', 'Completado', 3, 2, 3, 3, 2),
-	(9, 6150.00, '2026-12-10', 'comprobantes/ticket_romana_metalurgica_5ewn4aP.png', 'Completado', 3, 2, 3, 3, 2);
+	(9, 6150.00, '2026-12-10', 'comprobantes/ticket_romana_metalurgica_5ewn4aP.png', 'Completado', 3, 2, 3, 3, 2),
+	(10, 3720.00, '2026-12-15', 'comprobantes/ticket_romana_agroindustrial.png', 'Completado', 1, 4, 3, 2, 1);
 
 -- Volcando estructura para tabla ecotrazarsystem_v2.sistema_residuos_tiporesiduo
 CREATE TABLE IF NOT EXISTS `sistema_residuos_tiporesiduo` (
